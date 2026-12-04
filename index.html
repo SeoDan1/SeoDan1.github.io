@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Then Mun Pin | Electronics Engineering Portfolio</title>
+  <meta name="description" content="Electronics Engineering Undergraduate Portfolio — RF & EM Simulation, Microstrip Antenna Design, and Embedded Systems Prototyping." />
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              bg: '#f8fafc',
+              ink: '#0f172a',
+              accent: '#2563eb',
+              accentHover: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle engineering dot-grid background for hero section */
+    .bg-grid-pattern {
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Clean print stylesheet so recruiters/headhunters can also Save as PDF cleanly */
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .project-card { break-inside: avoid; box-shadow: none !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-[#0f172a] font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-[#2563eb] text-white font-mono font-semibold text-sm flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition-colors">
+          TP
+        </span>
+        <span class="font-semibold text-slate-900 tracking-tight">Then Mun Pin</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#projects" class="hover:text-[#2563eb] transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-[#2563eb] transition-colors">Technical Skills</a>
+        <a href="#contact" class="hover:text-[#2563eb] transition-colors">Contact</a>
+        <a href="https://github.com/SeoDan1" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          GitHub
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu"
+              class="md:hidden p-2.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2">
+      <a href="#projects" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Projects</a>
+      <a href="#skills" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Technical Skills</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Contact</a>
+      <a href="https://github.com/SeoDan1" target="_blank" rel="noopener noreferrer"
+         class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#2563eb] hover:bg-blue-50">GitHub (@SeoDan1)</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-grid-pattern border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <!-- Availability Pill -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono font-medium mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Seeking Electronics / RF / Embedded Internship
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#0f172a] mb-3">
+          Then Mun Pin
+        </h1>
+
+        <p class="text-lg sm:text-xl font-medium text-[#2563eb] mb-2">
+          Electronics Engineering Undergraduate — RF &amp; Embedded Systems
+        </p>
+
+        <p class="text-sm sm:text-base font-mono text-slate-600 mb-5 flex items-center gap-2">
+          <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+          </svg>
+          Universiti Tunku Abdul Rahman (UTAR)
+        </p>
+
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+          Focused on planar microstrip antenna simulation/fabrication and microcontroller hardware prototyping.
+        </p>
+
+        <!-- Primary Action Links -->
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <!-- GitHub -->
+          <a href="https://github.com/SeoDan1" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#0f172a] text-white text-sm font-medium shadow-sm hover:bg-slate-800 transition-all">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            GitHub
+          </a>
+
+          <!-- LinkedIn Placeholder (Replace href with your LinkedIn URL) -->
+          <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-medium shadow-sm hover:border-[#2563eb] hover:text-[#2563eb] transition-all">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            LinkedIn
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:your.email@example.com"
+             class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-medium shadow-sm hover:border-[#2563eb] hover:text-[#2563eb] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Email Me
+          </a>
+
+          <!-- Download Resume / Print PDF -->
+          <button type="button" onclick="handleResumeAction()"
+                  class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-[#2563eb] text-white text-sm font-medium shadow-sm hover:bg-blue-700 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download Resume (PDF)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563eb]">Selected Hardware &amp; Simulation Work</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Featured Engineering Projects</h2>
+        </div>
+        <p class="text-xs font-mono text-slate-500">02 Projects Documented</p>
+      </div>
+
+      <!-- PROJECT 1: Tri-Band Microstrip Planar Antenna -->
+      <article class="project-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition-shadow hover:shadow-md">
+        <div class="p-6 sm:p-8">
+          <!-- Card Header -->
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+              Tri-Band Microstrip Planar Antenna
+            </h3>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-blue-50 text-[#2563eb] border border-blue-200">
+              RF &amp; EM Simulation
+            </span>
+          </div>
+
+          <!-- Monospace Tech & Material Specs -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">SonnetLite</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">DipTrace</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">FR4-Epoxy (1.6 mm, &epsilon;<sub>r</sub> = 4.4, tan&delta; = 0.022)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">SMA Connector</span>
+          </div>
+
+          <!-- Technical Bullet Points -->
+          <ul class="space-y-3.5 text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
+              <span>
+                <strong class="text-slate-900 font-semibold">Group Fabricated Design:</strong> Designed and optimized a tri-band planar antenna targeting <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">2.48 GHz</span>, <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">3.43 GHz</span>, and <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">5.5 GHz</span> (main resonant band) using parametric analysis in SonnetLite, then exported the layout to DipTrace for PCB fabrication and SMA connector assembly.
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
+              <span>
+                <strong class="text-slate-900 font-semibold">Independent Single-Layer Study:</strong> Developed an alternative single-sided tri-band geometry in SonnetLite targeting <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">2.46 GHz</span> (main band), <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">3.56 GHz</span>, and <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">5.7 GHz</span> (with a parasitic mode at <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">5.04 GHz</span>), exploring compact single-layer resonance trade-offs.
+              </span>
+            </li>
+          </ul>
+
+          <!-- 3 Visual Showcase Slots (Swaps automatically if local image files exist) -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Slot 1: Fabricated Prototype (Front) -->
+            <figure class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] w-full bg-slate-100 relative overflow-hidden flex items-center justify-center">
+                <img src="antenna-front.jpg" alt="Fabricated Prototype (Front)"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <!-- Built-in Crisp Technical SVG Diagram Fallback -->
+                <div class="w-full h-full flex items-center justify-center p-4 bg-slate-100">
+                  <svg viewBox="0 0 280 210" class="w-full h-full" role="img" aria-label="FR4 Microstrip Antenna Front View Diagram">
+                    <!-- FR4 Yellow-Green Substrate -->
+                    <rect x="28" y="22" width="224" height="145" rx="4" fill="#d9e021" stroke="#9ea614" stroke-width="2" />
+                    <!-- Ghosted Bottom Ground/Slot Layer -->
+                    <rect x="92" y="102" width="96" height="65" fill="#c2a81d" opacity="0.45" />
+                    <!-- Top Copper Feed & Patch -->
+                    <rect x="122" y="122" width="36" height="28" rx="1" fill="#e08b5b" stroke="#b36236" stroke-width="1" />
+                    <rect x="136" y="142" width="8" height="25" fill="#e08b5b" stroke="#b36236" stroke-width="1" />
+                    <!-- Inset Feed Notches -->
+                    <rect x="133" y="136" width="3" height="14" fill="#d9e021" />
+                    <rect x="144" y="136" width="3" height="14" fill="#d9e021" />
+                    <!-- Solder Joint -->
+                    <circle cx="140" cy="162" r="2.8" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+                    <!-- Gold SMA Connector -->
+                    <rect x="133" y="167" width="14" height="7" fill="#eab308" stroke="#a16207" stroke-width="1" />
+                    <rect x="136" y="174" width="8" height="18" fill="#facc15" stroke="#a16207" stroke-width="1" />
+                    <line x1="136" y1="178" x2="144" y2="178" stroke="#a16207" stroke-width="1" />
+                    <line x1="136" y1="182" x2="144" y2="182" stroke="#a16207" stroke-width="1" />
+                    <line x1="136" y1="186" x2="144" y2="186" stroke="#a16207" stroke-width="1" />
+                    <text x="140" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#475569">FR4 SUBSTRATE (1.6mm) + SMA</text>
+                  </svg>
+                </div>
+              </div>
+              <figcaption class="px-3.5 py-2.5 text-xs font-mono text-slate-600 bg-white border-t border-slate-200 text-center">
+                Fabricated Prototype (Front)
+              </figcaption>
+            </figure>
+
+            <!-- Slot 2: Fabricated Prototype (Feed & Patch) -->
+            <figure class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] w-full bg-slate-100 relative overflow-hidden flex items-center justify-center">
+                <img src="antenna-back.jpg" alt="Fabricated Prototype (Feed & Patch)"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <!-- Built-in Crisp Technical SVG Diagram Fallback -->
+                <div class="w-full h-full flex items-center justify-center p-4 bg-slate-100">
+                  <svg viewBox="0 0 280 210" class="w-full h-full" role="img" aria-label="Slotted Copper Ground and Patch Geometry Diagram">
+                    <!-- FR4 Substrate -->
+                    <rect x="28" y="22" width="224" height="145" rx="4" fill="#d9e021" stroke="#9ea614" stroke-width="2" />
+                    <!-- Copper Ground / Slotted Radiator Plane -->
+                    <rect x="92" y="102" width="96" height="65" fill="#e08b5b" stroke="#b36236" stroke-width="1" />
+                    <!-- Horizontal & U-Slots Etched to Substrate -->
+                    <rect x="92" y="110" width="42" height="3.5" fill="#d9e021" />
+                    <rect x="146" y="110" width="42" height="3.5" fill="#d9e021" />
+                    <rect x="122" y="113" width="3" height="44" fill="#d9e021" />
+                    <rect x="155" y="113" width="3" height="44" fill="#d9e021" />
+                    <rect x="122" y="154" width="12" height="3" fill="#d9e021" />
+                    <rect x="146" y="154" width="12" height="3" fill="#d9e021" />
+                    <rect x="131" y="124" width="18" height="3" fill="#d9e021" />
+                    <rect x="131" y="124" width="2.5" height="22" fill="#d9e021" />
+                    <rect x="146.5" y="124" width="2.5" height="22" fill="#d9e021" />
+                    <!-- Ground Pin Solder Pads & SMA -->
+                    <circle cx="135" cy="161" r="2.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+                    <circle cx="145" cy="161" r="2.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
+                    <rect x="133" y="167" width="14" height="7" fill="#eab308" stroke="#a16207" stroke-width="1" />
+                    <rect x="136" y="174" width="8" height="18" fill="#facc15" stroke="#a16207" stroke-width="1" />
+                    <text x="140" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#475569">SLOTTED PLANE &amp; GROUND PINS</text>
+                  </svg>
+                </div>
+              </div>
+              <figcaption class="px-3.5 py-2.5 text-xs font-mono text-slate-600 bg-white border-t border-slate-200 text-center">
+                Fabricated Prototype (Feed &amp; Patch)
+              </figcaption>
+            </figure>
+
+            <!-- Slot 3: Single-Layer CAD Layout (SonnetLite) -->
+            <figure class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] w-full bg-white relative overflow-hidden flex items-center justify-center">
+                <img src="antenna-cad.png" alt="Single-Layer CAD Layout (SonnetLite)"
+                     class="w-full h-full object-contain"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <!-- Built-in Crisp Technical SVG Diagram Fallback -->
+                <div class="w-full h-full flex items-center justify-center p-4 bg-white">
+                  <svg viewBox="0 0 280 210" class="w-full h-full" role="img" aria-label="SonnetLite Single-Layer CAD Layout">
+                    <defs>
+                      <pattern id="cadHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                        <line x1="0" y1="0" x2="0" y2="6" stroke="#22c55e" stroke-width="1.4" />
+                      </pattern>
+                    </defs>
+                    <!-- CAD Reference Grid -->
+                    <rect x="16" y="16" width="248" height="178" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+                    <!-- Main Rectangular Patch -->
+                    <rect x="64" y="28" width="152" height="122" fill="url(#cadHatch)" stroke="#16a34a" stroke-width="1.5" />
+                    <!-- Microstrip Feedline -->
+                    <rect x="132" y="102" width="16" height="86" fill="url(#cadHatch)" stroke="#16a34a" stroke-width="1.5" />
+                    <!-- Inset & Parallel Slots -->
+                    <rect x="126" y="102" width="6" height="48" fill="#f8fafc" stroke="#16a34a" stroke-width="1" />
+                    <rect x="148" y="102" width="6" height="48" fill="#f8fafc" stroke="#16a34a" stroke-width="1" />
+                    <rect x="108" y="122" width="4" height="28" fill="#f8fafc" stroke="#16a34a" stroke-width="1" />
+                    <rect x="168" y="122" width="4" height="28" fill="#f8fafc" stroke="#16a34a" stroke-width="1" />
+                    <!-- Center Split-Ring Resonator Slot -->
+                    <rect x="122" y="76" width="36" height="24" fill="#f8fafc" stroke="#16a34a" stroke-width="1.2" />
+                    <rect x="128" y="82" width="24" height="12" fill="url(#cadHatch)" stroke="#16a34a" stroke-width="1.2" />
+                    <!-- Port 1 Marker -->
+                    <line x1="16" y1="188" x2="264" y2="188" stroke="#64748b" stroke-width="1" />
+                    <rect x="134" y="182" width="12" height="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
+                    <text x="140" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="bold" fill="#0f172a">1</text>
+                  </svg>
+                </div>
+              </div>
+              <figcaption class="px-3.5 py-2.5 text-xs font-mono text-slate-600 bg-white border-t border-slate-200 text-center">
+                Single-Layer CAD Layout (SonnetLite)
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: ESP32-C3 Interactive Desk & Car Companion (Dasai Mochi) -->
+      <article class="project-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden transition-shadow hover:shadow-md">
+        <div class="p-6 sm:p-8">
+          <!-- Card Header -->
+          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">
+              ESP32-C3 Interactive Desk &amp; Car Companion (Dasai Mochi)
+            </h3>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Embedded Systems
+            </span>
+          </div>
+
+          <!-- Monospace Hardware & Protocol Tags -->
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">ESP32-C3 SuperMini</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">0.96" OLED (I2C)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">Capacitive Touch Sensor</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">Passive Buzzer</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-700 font-mono text-xs">3D-Printed Enclosure</span>
+          </div>
+
+          <!-- Technical Bullet Points -->
+          <ul class="space-y-3.5 text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
+              <span>
+                Built a compact interactive desk companion inspired by commercial automotive display companions.
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
+              <span>
+                Integrated an <strong class="text-slate-900 font-semibold">ESP32-C3 SuperMini</strong> with an <strong class="text-slate-900 font-semibold">I2C OLED display</strong>, capacitive touch input, and audio buzzer feedback to trigger animated facial expressions and sound effects.
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
+              <span>
+                Flashed and configured open-source firmware, assembled the electronics inside a custom 3D-printed chassis, and documented the wiring and bill of materials on
+                <a href="https://github.com/SeoDan1/ESP32-Dasai-Mochi-Based-on-Huykhong-" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1 font-medium text-[#2563eb] hover:underline">
+                  GitHub
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>.
+              </span>
+            </li>
+          </ul>
+
+          <!-- 2 Visual Showcase Slots -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Slot 1: Custom 3D-Printed Prototype -->
+            <figure class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] w-full bg-slate-100 relative overflow-hidden flex items-center justify-center">
+                <img src="esp32-prototype.jpg" alt="Custom 3D-Printed Prototype"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <!-- Built-in Crisp Technical SVG Illustration Fallback -->
+                <div class="w-full h-full flex items-center justify-center p-4 bg-slate-100">
+                  <svg viewBox="0 0 320 220" class="w-full h-full" role="img" aria-label="Custom 3D-Printed ESP32 Companion Prototype Illustration">
+                    <!-- USB Power Cable -->
+                    <path d="M40 120 Q75 115 98 124" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+                    <!-- Base Stand -->
+                    <ellipse cx="160" cy="184" rx="84" ry="12" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
+                    <!-- 3D Printed Character Body -->
+                    <path d="M104 176 L104 94 C104 64 216 64 216 94 L216 176 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                    <!-- Horns -->
+                    <path d="M112 76 Q102 52 118 58 Q122 68 125 72" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                    <path d="M208 76 Q218 52 202 58 Q198 68 195 72" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                    <!-- Bezel & OLED Screen -->
+                    <rect x="122" y="86" width="76" height="52" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+                    <rect x="130" y="94" width="60" height="36" rx="6" fill="#090d16" />
+                    <!-- Glowing Cyan OLED Eyes & Smile -->
+                    <rect x="141" y="104" width="10" height="14" rx="4" fill="#38bdf8" />
+                    <rect x="169" y="104" width="10" height="14" rx="4" fill="#38bdf8" />
+                    <path d="M155 118 Q160 123 165 118" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Decorative Spikes on Base -->
+                    <polygon points="108,184 115,152 122,184" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                    <polygon points="196,184 202,160 208,184" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+                    <text x="160" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">ESP32-C3 + 0.96" I2C OLED BUILD</text>
+                  </svg>
+                </div>
+              </div>
+              <figcaption class="px-3.5 py-2.5 text-xs font-mono text-slate-700 font-medium bg-white border-t border-slate-200 text-center">
+                Custom 3D-Printed Prototype
+              </figcaption>
+            </figure>
+
+            <!-- Slot 2: Commercial Reference Product -->
+            <figure class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] w-full bg-slate-100 relative overflow-hidden flex items-center justify-center">
+                <img src="esp32-reference.jpg" alt="Commercial Reference Product"
+                     class="w-full h-full object-cover"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <!-- Built-in Crisp Technical SVG Illustration Fallback -->
+                <div class="w-full h-full flex items-center justify-center p-4 bg-slate-100">
+                  <svg viewBox="0 0 320 220" class="w-full h-full" role="img" aria-label="Commercial Reference Automotive Companion Illustration">
+                    <!-- Helmet Shell -->
+                    <path d="M100 156 L100 106 C100 66 212 66 216 112 L216 156 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                    <!-- Helmet Visor Brim -->
+                    <path d="M90 104 Q130 92 172 104 L166 110 Q130 100 90 108 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+                    <!-- Rear Spoiler -->
+                    <path d="M196 82 L226 74 L228 82 L202 90 Z" fill="#1e293b" />
+                    <line x1="216" y1="82" x2="216" y2="98" stroke="#1e293b" stroke-width="3" />
+                    <!-- Front Splitter -->
+                    <rect x="88" y="154" width="134" height="6" rx="2" fill="#1e293b" />
+                    <!-- Dark Visor Screen -->
+                    <rect x="108" y="108" width="58" height="42" rx="10" fill="#111827" />
+                    <rect x="120" y="119" width="8" height="14" rx="4" fill="#ffffff" />
+                    <rect x="146" y="119" width="8" height="14" rx="4" fill="#ffffff" />
+                    <path d="M133 132 Q137 137 141 132" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- Side Badge Accent -->
+                    <circle cx="192" cy="130" r="13" fill="#ef4444" />
+                    <text x="192" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="6" font-weight="bold" fill="#ffffff">REF</text>
+                    <text x="160" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">TARGET DESIGN INSPIRATION</text>
+                  </svg>
+                </div>
+              </div>
+              <figcaption class="px-3.5 py-2.5 text-xs font-mono text-slate-600 bg-white border-t border-slate-200 text-center">
+                Commercial Reference Product
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Technical Skills & Tools Grid (3 Clean Columns) -->
+    <section id="skills" class="space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563eb]">Capabilities &amp; Instrumentation</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Technical Skills &amp; Tools</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Column 1: RF & Electromagnetics -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#2563eb] flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-3">RF &amp; Electromagnetics</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600 font-mono">
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              SonnetLite
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              DipTrace
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              VNA S-Parameter Measurement
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              Microstrip Antenna Design
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Embedded & Digital Systems -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#2563eb] flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-3">Embedded &amp; Digital Systems</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600 font-mono">
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              ESP32-C3
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              I2C / SPI / UART
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              Verilog HDL
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              LTspice
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              MATLAB
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Prototyping & Lab Work -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-[#2563eb] flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-3">Prototyping &amp; Lab Work</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600 font-mono">
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              PCB Fabrication Prep
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              Soldering &amp; SMA Assembly
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
+              3D-Printed Enclosures
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Clean Footer -->
+  <footer id="contact" class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="font-semibold text-slate-900">Then Mun Pin</p>
+        <p class="text-xs font-mono text-slate-500 mt-1">
+          &copy; <span id="current-year"></span> Then Mun Pin &middot; Universiti Tunku Abdul Rahman (UTAR)
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-medium text-slate-600 no-print">
+        <a href="https://github.com/SeoDan1" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563eb] transition-colors">
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563eb] transition-colors">
+          LinkedIn
+        </a>
+        <a href="mailto:your.email@example.com" class="hover:text-[#2563eb] transition-colors">
+          your.email@example.com
+        </a>
+        <button type="button" onclick="copyPortfolioUrl()" class="text-xs font-mono px-3 py-1.5 rounded-lg border border-slate-200 hover:border-[#2563eb] hover:text-[#2563eb] transition-colors">
+          Copy Site Link
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast Notification Banner -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-mono shadow-lg border border-slate-700">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Action completed.</span>
+  </div>
+
+  <script>
+    // Set current copyright year automatically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Toast notification helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Resume button handler: opens print/Save-as-PDF dialog (or replace with a direct resume.pdf link)
+    function handleResumeAction() {
+      showToast('Opening print dialog — choose "Save as PDF" or link your resume.pdf');
+      setTimeout(() => {
+        window.print();
+      }, 350);
+    }
+
+    // Copy portfolio link using execCommand fallback for compatibility
+    function copyPortfolioUrl() {
+      const tempInput = document.createElement('input');
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Portfolio URL copied to clipboard!');
+      } catch (err) {
+        showToast('Copy failed — please copy URL from browser bar.');
+      }
+      document.body.removeChild(tempInput);
+    }
+  </script>
+</body>
+</html>
