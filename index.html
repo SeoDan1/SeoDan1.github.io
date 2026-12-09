@@ -1,900 +1,732 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Then Mun Pin | Electronics Engineering Portfolio</title>
-  <meta name="description" content="B.Eng. (Hons) Electronics Engineering Undergraduate Portfolio — RF Design, Embedded Systems, Automotive Infotainment & Hardware Prototyping." />
-
-  <!-- Zero-Flash Theme Initialization Script (runs before first paint) -->
+  <title>Then Mun Pin — Electronics Engineering Portfolio</title>
+  <meta name="description" content="Electronics Engineering Internship Portfolio — Embedded Systems, Automotive Infotainment, RF & Planar Antenna Design." />
   <script>
     (function () {
-      try {
-        var savedTheme = localStorage.getItem('theme');
-        var systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var activeTheme = savedTheme ? savedTheme : (systemPrefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', activeTheme);
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
     })();
   </script>
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    /* ==========================================================================
-       Theme Design Tokens (Light Mode Default & Dark Mode Override)
-       ========================================================================== */
     :root {
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-surface-subtle: #f1f5f9;
-      --bg-header: rgba(255, 255, 255, 0.9);
-      --border-color: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent-primary: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft-bg: #eff6ff;
-      --accent-soft-border: #bfdbfe;
-      --accent-soft-text: #1d4ed8;
-      --chip-bg: #f1f5f9;
-      --chip-border: #e2e8f0;
-      --chip-text: #334155;
-      --grid-dot: #cbd5e1;
-      --badge-ongoing-bg: #fffbeb;
-      --badge-ongoing-border: #fde68a;
-      --badge-ongoing-text: #b45309;
-      --badge-ongoing-dot: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --accent-text: #0369a1;
+      --status-bg: #dcfce7;
+      --status-text: #15803d;
+      --status-border: #86efac;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 16px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
     }
 
     [data-theme="dark"] {
-      --bg-page: #0b1120;
-      --bg-surface: #111827;
-      --bg-surface-subtle: #1e293b;
-      --bg-header: rgba(11, 17, 32, 0.88);
-      --border-color: #1e293b;
-      --border-strong: #334155;
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-subtle: #1e293b;
+      --text: #f1f5f9;
       --text-muted: #94a3b8;
-      --accent-primary: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-soft-bg: rgba(59, 130, 246, 0.14);
-      --accent-soft-border: rgba(59, 130, 246, 0.35);
-      --accent-soft-text: #93c5fd;
-      --chip-bg: #1e293b;
-      --chip-border: #334155;
-      --chip-text: #cbd5e1;
-      --grid-dot: #1e293b;
-      --badge-ongoing-bg: rgba(245, 158, 11, 0.14);
-      --badge-ongoing-border: rgba(245, 158, 11, 0.35);
-      --badge-ongoing-text: #fcd34d;
-      --badge-ongoing-dot: #fbbf24;
+      --border: #1e293b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-text: #7dd3fc;
+      --status-bg: rgba(34, 197, 94, 0.15);
+      --status-text: #4ade80;
+      --status-border: rgba(74, 222, 128, 0.35);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
 
-    /* Smooth Theme Transitions */
-    body,
-    header,
-    section,
-    article,
-    footer,
-    .theme-surface,
-    .theme-subtle,
-    .theme-chip {
-      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg-page);
-      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .theme-header {
-      background-color: var(--bg-header);
-      border-color: var(--border-color);
+    a {
+      color: var(--accent);
+      text-decoration: none;
     }
 
-    .theme-surface {
-      background-color: var(--bg-surface);
-      border-color: var(--border-color);
+    a:hover {
+      text-decoration: underline;
     }
 
-    .theme-subtle {
-      background-color: var(--bg-surface-subtle);
-      border-color: var(--border-color);
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .theme-border {
-      border-color: var(--border-color);
+    .nav-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
     }
 
-    .theme-text-primary {
-      color: var(--text-primary);
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
     }
 
-    .theme-text-secondary {
-      color: var(--text-secondary);
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
 
-    .theme-text-muted {
+    .brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
       color: var(--text-muted);
     }
 
-    .theme-accent-text {
-      color: var(--accent-primary);
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
     }
 
-    .theme-accent-pill {
-      background-color: var(--accent-soft-bg);
-      border-color: var(--accent-soft-border);
-      color: var(--accent-soft-text);
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    .theme-chip {
-      background-color: var(--chip-bg);
-      border-color: var(--chip-border);
-      color: var(--chip-text);
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
 
-    .theme-ongoing-pill {
-      background-color: var(--badge-ongoing-bg);
-      border-color: var(--badge-ongoing-border);
-      color: var(--badge-ongoing-text);
+    .icon-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+      text-decoration: none;
     }
 
-    .theme-ongoing-dot {
-      background-color: var(--badge-ongoing-dot);
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .theme-btn-secondary {
-      background-color: var(--bg-surface);
-      border-color: var(--border-strong);
-      color: var(--text-secondary);
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.75rem 1.5rem 4rem;
     }
 
-    .theme-btn-secondary:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
+    /* Hero */
+    .hero {
+      margin-bottom: 3rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    /* Engineering dot-grid background for hero section */
-    .bg-grid-pattern {
-      background-color: var(--bg-page);
-      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-      background-size: 20px 20px;
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
     }
 
-    /* Icon visibility driven by data-theme */
-    [data-theme="light"] .icon-sun { display: none; }
-    [data-theme="light"] .icon-moon { display: block; }
-    [data-theme="dark"] .icon-sun { display: block; }
-    [data-theme="dark"] .icon-moon { display: none; }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
 
-    /* Clean Print / Save-as-PDF Stylesheet (forces crisp Light Mode output) */
+    .hero p {
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Section Titles */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    /* Project Cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-category {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .badge-completed {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.24rem 0.68rem;
+      border-radius: 999px;
+      background: var(--status-bg);
+      color: var(--status-text);
+      border: 1px solid var(--status-border);
+    }
+
+    .badge-completed svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .project-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 1.15rem;
+      border: 1px solid var(--border);
+    }
+
+    .project-meta strong {
+      color: var(--text);
+    }
+
+    .project-body {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .project-bullets {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.96rem;
+    }
+
+    .project-bullets li strong {
+      color: var(--text);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .project-media {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .media-caption {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Skills Section */
+    .skills-section {
+      margin-top: 3rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent-text);
+    }
+
+    .skill-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.5rem;
+    }
+
+    .footer-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 780px) {
+      .project-body {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
     @media print {
-      :root,
-      [data-theme="dark"] {
-        --bg-page: #ffffff !important;
-        --bg-surface: #ffffff !important;
-        --bg-surface-subtle: #f8fafc !important;
-        --border-color: #cbd5e1 !important;
-        --text-primary: #0f172a !important;
-        --text-secondary: #334155 !important;
-        --text-muted: #475569 !important;
-        --accent-primary: #1d4ed8 !important;
-        --accent-soft-bg: #eff6ff !important;
-        --accent-soft-border: #bfdbfe !important;
-        --accent-soft-text: #1d4ed8 !important;
-        --chip-bg: #f1f5f9 !important;
-        --chip-border: #cbd5e1 !important;
-        --chip-text: #1e293b !important;
-        --badge-ongoing-bg: #fffbeb !important;
-        --badge-ongoing-border: #fcd34d !important;
-        --badge-ongoing-text: #92400e !important;
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-subtle: #f8fafc;
+        --text: #0f172a;
+        --text-muted: #334155;
+        --border: #cbd5e1;
+        --shadow: none;
       }
-
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-      }
-
-      .bg-grid-pattern {
-        background-image: none !important;
-        background-color: #ffffff !important;
-      }
-
-      .no-print {
+      header, .nav-actions {
         display: none !important;
       }
-
+      main {
+        padding: 0;
+      }
       .project-card {
         break-inside: avoid;
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
       }
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-blue-500/20">
+<body>
 
-  <!-- Sticky Top Navigation Bar -->
-  <header class="sticky top-0 z-40 theme-header backdrop-blur-md border-b no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Left: Brand Identity & Smooth-Scroll Section Links -->
-      <div class="flex items-center gap-6">
-        <a href="#" class="flex items-center gap-2.5 group shrink-0">
-          <span class="w-8 h-8 rounded-lg bg-[#2563eb] text-white font-mono font-semibold text-sm flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition-colors">
-            TP
-          </span>
-          <span class="font-semibold theme-text-primary tracking-tight">Then Mun Pin</span>
-        </a>
-
-        <nav class="hidden sm:flex items-center gap-5 text-sm font-medium theme-text-secondary">
-          <a href="#projects" class="hover:text-[#2563eb] transition-colors">Projects</a>
-          <a href="#skills" class="hover:text-[#2563eb] transition-colors">Skills</a>
+  <!-- Top Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="#" class="brand">Then Mun Pin</a>
+        <nav class="nav-links">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Technical Skills</a>
         </nav>
       </div>
-
-      <!-- Right: Three Uniform 38x38px Icon-Only Action Buttons -->
-      <div class="flex items-center gap-2">
-        <!-- LinkedIn Icon Button -->
-        <a href="https://www.linkedin.com/in/munpinthen" target="_blank" rel="noopener noreferrer"
-           aria-label="LinkedIn Profile" title="LinkedIn Profile"
-           class="w-[38px] h-[38px] inline-flex items-center justify-center rounded-xl border theme-btn-secondary transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+      <div class="nav-actions">
+        <a href="https://www.linkedin.com/in/munpinthen/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
+          <svg viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
           </svg>
         </a>
-
-        <!-- Mail Icon Button -->
-        <a href="mailto:thenmunpin2005@gmail.com"
-           aria-label="Email Then Mun Pin" title="Email Then Mun Pin"
-           class="w-[38px] h-[38px] inline-flex items-center justify-center rounded-xl border theme-btn-secondary transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        <a href="mailto:thenmunpin2005@gmail.com" class="icon-btn" aria-label="Send Email" title="Email">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
           </svg>
         </a>
-
-        <!-- Light / Dark Mode Toggle Button -->
-        <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Switch Light / Dark Mode"
-                class="w-[38px] h-[38px] inline-flex items-center justify-center rounded-xl border theme-btn-secondary transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-          <!-- Sun Icon (shown in Dark Mode) -->
-          <svg class="w-4 h-4 icon-sun text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Light/Dark Mode">
+          <svg id="icon-sun" viewBox="0 0 24 24" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <!-- Moon Icon (shown in Light Mode) -->
-          <svg class="w-4 h-4 icon-moon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          <svg id="icon-moon" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="bg-grid-pattern border-b theme-border">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-      <div class="max-w-3xl">
-        <!-- Availability Pill -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border theme-accent-pill text-xs font-mono font-medium mb-5">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Seeking Electronics / RF / Embedded Internship
-        </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <span class="hero-eyebrow">Electronics Engineering Undergraduate</span>
+      <h1>Hardware, RF &amp; Embedded Systems Portfolio</h1>
+      <p>
+        Focused on embedded firmware, automotive infotainment reverse-engineering, and planar RF antenna design. Experienced in diagnosing hardware–software interfaces from microcontroller peripherals to legacy Android head-unit middleware.
+      </p>
+    </section>
 
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight theme-text-primary mb-3">
-          Then Mun Pin
-        </h1>
-
-        <p class="text-base sm:text-xl font-medium theme-accent-text mb-3">
-          B.Eng. (Hons) Electronics Engineering Undergraduate &bull; RF Design, Embedded Systems &amp; Hardware Prototyping
-        </p>
-
-        <p class="text-xs sm:text-sm font-mono theme-text-muted mb-5 flex items-center gap-2">
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-          </svg>
-          Universiti Tunku Abdul Rahman (UTAR)
-        </p>
-
-        <p class="theme-text-secondary text-sm sm:text-base leading-relaxed">
-          Hands-on electronics engineering student experienced in planar microstrip antenna simulation and PCB fabrication, ESP32-C3 embedded peripheral integration, and legacy Android automotive infotainment debugging.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
-
-    <!-- Featured Projects Section -->
-    <section id="projects" class="space-y-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b theme-border pb-4">
-        <div>
-          <span class="text-xs font-mono font-semibold uppercase tracking-wider theme-accent-text">Selected Hardware &amp; Systems Work</span>
-          <h2 class="text-2xl sm:text-3xl font-bold theme-text-primary mt-1">Featured Engineering Projects</h2>
-        </div>
-        <p class="text-xs font-mono theme-text-muted">03 Projects Documented</p>
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Engineering Projects</h2>
       </div>
 
-      <!-- ====================================================================
-           PROJECT 1 (ONGOING): Legacy Android Automotive Infotainment & CarPlay Integration
-           ==================================================================== -->
-      <article class="project-card theme-surface rounded-2xl border shadow-sm overflow-hidden hover:shadow-md">
-        <div class="p-6 sm:p-8">
-          <!-- Card Header with Category Tag & Prominent Ongoing Badge -->
-          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl sm:text-2xl font-bold theme-text-primary">
-              Legacy Android Automotive Infotainment &amp; CarPlay Integration
-            </h3>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold border theme-accent-pill">
-                Automotive / Embedded
-              </span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold border theme-ongoing-pill">
-                <span class="w-2 h-2 rounded-full theme-ongoing-dot animate-pulse" aria-hidden="true"></span>
-                Ongoing
+      <div class="project-list">
+
+        <!-- Project 1: Proton X50 CarPlay (Completed) -->
+        <article class="project-card">
+          <div class="project-top">
+            <h3 class="project-title">Proton X50 (ATLAS OS) CarPlay Integration &amp; Reverse-Engineering</h3>
+            <div class="badges">
+              <span class="badge-category">Automotive / Embedded</span>
+              <span class="badge-completed">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Completed
               </span>
             </div>
           </div>
 
-          <!-- Environment & Tools Metadata -->
-          <p class="text-xs font-mono theme-text-muted mb-3">
-            Environment &amp; Tools: Android 4.3 IHU (Geely / Proton Platform), Custom APK (DiPlay-Geely-Android43), USB / ADB Debugging, Wi-Fi &amp; Bluetooth Stacks
-          </p>
-
-          <!-- Monospace Metadata Chips -->
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">Android 4.3 IHU (Geely / Proton)</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">DiPlay-Geely-Android43 APK</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">USB / ADB Debugging</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">Wi-Fi &amp; Bluetooth Stacks</span>
+          <div class="project-meta">
+            <strong>Platform &amp; Tools:</strong> ECARX E01 / ACO Tech ATLAS OS (MediaTek MT6735, Android 5.1 API 22), Custom DiPlay APK, ADB / Logcat, AIDL &amp; UART RPC Middleware
           </div>
 
-          <!-- Technical Bullet Points -->
-          <ul class="space-y-3.5 theme-text-secondary text-sm sm:text-base leading-relaxed mb-8">
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
-              <span>
-                <strong class="theme-text-primary font-semibold">Legacy SDK Adaptation &amp; Validation:</strong> Adapted and validated a custom-modified CarPlay receiver APK (<span class="font-mono text-xs px-1.5 py-0.5 rounded border theme-chip">DiPlay-Geely-Android43</span>) for legacy <strong class="theme-text-primary font-semibold">Android 4.3 In-Vehicle Infotainment (IHU)</strong> hardware by lowering minimum SDK targets and verifying runtime stability.
-              </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
-              <span>
-                <strong class="theme-text-primary font-semibold">Wired USB vs. Wireless Trade-Off Analysis:</strong> Evaluated connectivity reliability across wired USB and wireless links, isolating bottlenecks caused by proprietary head-unit Bluetooth stacks, vehicle MCU interlocks, and hardware bandwidth limits.
-              </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
-              <span>
-                <strong class="theme-text-primary font-semibold">System Middleware &amp; Control Routing:</strong> Configured system-level background permissions, Wi-Fi hotspot routing, and steering wheel control middleware workarounds while capturing ADB logs to guide ongoing compatibility refinements.
-              </span>
-            </li>
-          </ul>
-
-          <!-- Visual Panel: Optional Screenshot with Clean SVG System Architecture Block Diagram Fallback -->
-          <figure class="rounded-xl border theme-subtle overflow-hidden flex flex-col">
-            <div class="w-full relative overflow-hidden flex items-center justify-center bg-[#0f172a]">
-              <img src="ihu-carplay.jpg" alt="Android 4.3 IHU CarPlay Integration Architecture & Testing"
-                   class="w-full max-h-80 object-cover"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <!-- Inline SVG System Architecture Block Diagram Fallback -->
-              <div class="w-full flex items-center justify-center p-4 sm:p-6 bg-[#0f172a]">
-                <svg viewBox="0 0 860 220" class="w-full h-auto max-h-60" role="img" aria-label="System Architecture Block Diagram: iPhone (CarPlay) to USB / Wi-Fi Bridge to DiPlay-Geely-Android43 APK to Android 4.3 IHU & Vehicle MCU">
-                  <defs>
-                    <marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
-                    </marker>
-                  </defs>
-
-                  <!-- Subtle Background Blueprint Frame -->
-                  <rect x="8" y="8" width="844" height="204" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" />
-                  <text x="26" y="32" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#64748b">
-                    SIGNAL &amp; PROTOCOL ARCHITECTURE // LEGACY IHU INTEGRATION
-                  </text>
-                  <text x="834" y="32" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#fbbf24">
-                    STATUS: ACTIVE VALIDATION
-                  </text>
-
-                  <!-- Node 1: iPhone (CarPlay) -->
-                  <rect x="26" y="56" width="166" height="114" rx="10" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
-                  <text x="109" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#93c5fd">MOBILE HOST</text>
-                  <text x="109" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">iPhone</text>
-                  <text x="109" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#38bdf8">(CarPlay)</text>
-                  <text x="109" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">iAP2 / H.264 / Audio</text>
-
-                  <!-- Arrow 1 -> 2 -->
-                  <line x1="196" y1="113" x2="232" y2="113" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#flowArrow)" />
-
-                  <!-- Node 2: USB / Wi-Fi Bridge -->
-                  <rect x="238" y="56" width="166" height="114" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
-                  <text x="321" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#94a3b8">TRANSPORT LAYER</text>
-                  <text x="321" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">USB / Wi-Fi</text>
-                  <text x="321" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#cbd5e1">Bridge</text>
-                  <text x="321" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">Dongle / Hotspot Link</text>
-
-                  <!-- Arrow 2 -> 3 -->
-                  <line x1="408" y1="113" x2="444" y2="113" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#flowArrow)" />
-
-                  <!-- Node 3: DiPlay-Geely-Android43 APK -->
-                  <rect x="450" y="56" width="182" height="114" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
-                  <text x="541" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fcd34d">RECEIVER RUNTIME</text>
-                  <text x="541" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#f8fafc">DiPlay-Geely-</text>
-                  <text x="541" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#fbbf24">Android43 APK</text>
-                  <text x="541" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">API 18 Min-SDK Patch</text>
-
-                  <!-- Arrow 3 -> 4 -->
-                  <line x1="636" y1="113" x2="668" y2="113" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#flowArrow)" />
-
-                  <!-- Node 4: Android 4.3 IHU & Vehicle MCU -->
-                  <rect x="674" y="56" width="160" height="114" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
-                  <text x="754" y="84" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6ee7b7">TARGET HARDWARE</text>
-                  <text x="754" y="108" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Android 4.3 IHU</text>
-                  <text x="754" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#34d399">&amp; Vehicle MCU</text>
-                  <text x="754" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#94a3b8">SWC / Audio / Display</text>
-
-                  <!-- Footer Diagnostics Legend -->
-                  <text x="430" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#64748b">
-                    Debug Focus: USB vs. Wireless Bandwidth &bull; BT Stack Isolation &bull; Background Service &amp; SWC Middleware
-                  </text>
-                </svg>
-              </div>
+          <div class="project-body">
+            <div>
+              <ul class="project-bullets">
+                <li>
+                  <strong>Wired CarPlay &amp; Steering-Wheel Media Keys Integrated:</strong> Deployed and tuned a custom CarPlay receiver (DiPlay) over front console USB OTG (iAP2/NCM) with a 500&nbsp;ms audio buffer, successfully bridging vehicle MCU UART controls (<code>RPCUART</code> / <code>RpcService</code>) so native steering-wheel track and playback keys work seamlessly.
+                </li>
+                <li>
+                  <strong>Wireless CarPlay Architectural Diagnosis:</strong> Built a standalone Java AIDL probe (<code>SppProbe</code>) against <code>com.nforetek.bt</code> (<code>NfServiceSpp</code>) and inspected native binary symbols in <code>/system/bin/gocsdk</code>, proving that pure-APK Wireless CarPlay is blocked on unrooted stock firmware because the root daemon lacks an <code>AT#SR</code> handler for 128-bit iAP2 UUID discovery.
+                </li>
+                <li>
+                  <strong>System Documentation &amp; Trade-Off Analysis:</strong> Mapped the head unit's privilege boundary, Bluetooth UART bridge, and audio routing behavior, publishing full reverse-engineering findings and setup guidelines on GitHub.
+                </li>
+              </ul>
+              <a class="project-link" href="https://github.com/SeoDan1/Proton-X50-Carplay-DiPlay" target="_blank" rel="noopener noreferrer">
+                View Technical Findings &amp; Repository on GitHub &rarr;
+              </a>
             </div>
-            <figcaption class="px-3.5 py-2.5 text-xs font-mono theme-text-secondary theme-surface border-t text-center">
-              System Architecture Block Diagram &mdash; Legacy Android 4.3 IHU CarPlay Integration Pipeline
-            </figcaption>
-          </figure>
-        </div>
-      </article>
 
-      <!-- ====================================================================
-           PROJECT 2: Tri-Band Microstrip Planar Antenna
-           ==================================================================== -->
-      <article class="project-card theme-surface rounded-2xl border shadow-sm overflow-hidden hover:shadow-md">
-        <div class="p-6 sm:p-8">
-          <!-- Card Header -->
-          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl sm:text-2xl font-bold theme-text-primary">
-              Tri-Band Microstrip Planar Antenna
-            </h3>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold border theme-accent-pill">
-              RF &amp; EM Simulation
-            </span>
+            <div class="project-media">
+              <img src="ihu-carplay.jpg" alt="Proton X50 CarPlay Architecture" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <svg viewBox="0 0 360 220" style="display:none; width:100%; height:auto;" aria-label="Proton X50 CarPlay System Architecture">
+                <rect x="8" y="8" width="344" height="204" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.2" />
+                <!-- iPhone -->
+                <rect x="22" y="34" width="92" height="54" rx="8" fill="#0284c7" fill-opacity="0.15" stroke="#0284c7" stroke-width="1.5" />
+                <text x="68" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">iPhone</text>
+                <text x="68" y="72" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">iAP2 / NCM USB</text>
+
+                <!-- Arrow USB -->
+                <line x1="114" y1="61" x2="146" y2="61" stroke="#16a34a" stroke-width="2" />
+                <polygon points="146,57 154,61 146,65" fill="#16a34a" />
+                <text x="134" y="52" text-anchor="middle" font-size="8.5" font-weight="600" fill="#16a34a">OTG</text>
+
+                <!-- DiPlay APK -->
+                <rect x="156" y="26" width="182" height="70" rx="8" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a" stroke-width="1.5" />
+                <text x="247" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Custom DiPlay APK</text>
+                <text x="247" y="64" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">Wired CarPlay + 500ms Audio</text>
+                <text x="247" y="79" text-anchor="middle" font-size="9" font-weight="600" fill="#16a34a">Media Keys Integrated ✓</text>
+
+                <!-- MCU Steering Wheel -->
+                <rect x="22" y="132" width="128" height="56" rx="8" fill="#0284c7" fill-opacity="0.15" stroke="#0284c7" stroke-width="1.5" />
+                <text x="86" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">Steering Wheel MCU</text>
+                <text x="86" y="171" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">RPCUART / RpcService</text>
+
+                <!-- Arrow MCU to APK -->
+                <path d="M 150 160 L 195 160 L 195 100" fill="none" stroke="#16a34a" stroke-width="1.8" />
+                <polygon points="191,102 195,94 199,102" fill="#16a34a" />
+
+                <!-- Blocked gocsdk -->
+                <rect x="214" y="132" width="124" height="56" rx="8" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="4 3" />
+                <text x="276" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">/system/bin/gocsdk</text>
+                <text x="276" y="171" text-anchor="middle" font-size="8.8" fill="#ef4444">No 128-bit UUID (No Wireless)</text>
+              </svg>
+              <div class="media-caption">Proton X50 (MT6735 / ATLAS OS) USB OTG &amp; UART RPC Signal Path</div>
+            </div>
           </div>
+        </article>
 
-          <!-- Tools & Materials Metadata -->
-          <p class="text-xs font-mono theme-text-muted mb-3">
-            Tools &amp; Materials: SonnetLite, DipTrace, FR4-Epoxy (1.6 mm, &epsilon;<sub>r</sub> = 4.4, tan&delta; = 0.022), SMA Connector
-          </p>
-
-          <!-- Monospace Metadata Chips -->
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">SonnetLite</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">DipTrace</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">FR4-Epoxy (1.6 mm, &epsilon;<sub>r</sub> = 4.4, tan&delta; = 0.022)</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">SMA Connector</span>
-          </div>
-
-          <!-- Technical Bullet Points -->
-          <ul class="space-y-3.5 theme-text-secondary text-sm sm:text-base leading-relaxed mb-8">
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
-              <span>
-                <strong class="theme-text-primary font-semibold">Group Fabricated Design:</strong> Designed and optimized a tri-band planar antenna targeting <span class="font-mono text-xs px-1.5 py-0.5 rounded border theme-chip">2.48 GHz</span>, <span class="font-mono text-xs px-1.5 py-0.5 rounded border theme-chip">3.43 GHz</span>, and <span class="font-mono text-xs px-1.5 py-0.5 rounded border theme-chip">5.5 GHz</span> (main resonant band) using parametric analysis in SonnetLite, then exported the layout to DipTrace for PCB fabrication and SMA assembly.
+        <!-- Project 2: Tri-Band Microstrip Planar Antenna -->
+        <article class="project-card">
+          <div class="project-top">
+            <h3 class="project-title">Tri-Band Microstrip Planar Antenna</h3>
+            <div class="badges">
+              <span class="badge-category">RF &amp; EM Simulation</span>
+              <span class="badge-completed">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Completed
               </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
-              <span>
-                <strong class="theme-text-primary font-semibold">Independent Single-Layer Study:</strong> Developed an alternative single-sided tri-band geometry in SonnetLite targeting <span class="font-mono text-xs px-1.5 py-0.5 rounded border theme-chip">2.46 GHz</span> (main band), <span class="font-mono text-xs px-1.5 py-0.5 rounded border theme-chip">3.56 GHz</span>, and <span class="font-mono text-xs px-1.5 py-0.5 rounded border theme-chip">5.7 GHz</span> (with a parasitic mode at <span class="font-mono text-xs px-1.5 py-0.5 rounded border theme-chip">5.04 GHz</span>), exploring compact single-layer resonance trade-offs.
+            </div>
+          </div>
+
+          <div class="project-meta">
+            <strong>Tools &amp; Materials:</strong> SonnetLite, DipTrace, FR4-Epoxy (1.6&nbsp;mm, &epsilon;<sub>r</sub>&nbsp;=&nbsp;4.4, tan&delta;&nbsp;=&nbsp;0.022), 50&nbsp;&Omega; SMA Connector
+          </div>
+
+          <div class="project-body">
+            <div>
+              <ul class="project-bullets">
+                <li>
+                  <strong>Group Fabricated Design:</strong> Simulated and optimized a tri-band planar antenna targeting <strong>2.48&nbsp;GHz, 3.43&nbsp;GHz, and 5.5&nbsp;GHz</strong> (main resonant band) using parametric analysis in SonnetLite, then exported Gerber layouts to DipTrace for FR4 PCB fabrication and SMA connector assembly.
+                </li>
+                <li>
+                  <strong>Independent Single-Layer Study:</strong> Developed an alternative single-sided tri-band geometry in SonnetLite targeting <strong>2.46&nbsp;GHz</strong> (main band), <strong>3.56&nbsp;GHz, and 5.7&nbsp;GHz</strong> (with a parasitic mode at 5.04&nbsp;GHz), evaluating compact single-layer resonance trade-offs.
+                </li>
+              </ul>
+            </div>
+
+            <div class="project-media">
+              <img src="antenna-front.jpg" alt="Fabricated Tri-Band Microstrip Planar Antenna" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <svg viewBox="0 0 320 200" style="display:none; width:100%; height:auto;" aria-label="Tri-Band Microstrip Antenna Diagram">
+                <rect x="40" y="18" width="240" height="145" rx="6" fill="#15803d" fill-opacity="0.18" stroke="#15803d" stroke-width="1.5" />
+                <rect x="85" y="36" width="150" height="82" rx="4" fill="#d97706" fill-opacity="0.75" stroke="#b45309" stroke-width="1.5" />
+                <rect x="105" y="52" width="110" height="14" fill="var(--surface-subtle)" />
+                <rect x="122" y="82" width="76" height="12" fill="var(--surface-subtle)" />
+                <rect x="152" y="118" width="16" height="45" fill="#d97706" />
+                <rect x="144" y="163" width="32" height="16" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.2" />
+                <text x="160" y="193" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.8">FR4 1.6 mm Substrate + 50 Ω SMA Feed</text>
+              </svg>
+              <div class="media-caption">Fabricated Tri-Band Planar Patch &amp; Slotted Resonator Geometry</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: ESP32-C3 Companion -->
+        <article class="project-card">
+          <div class="project-top">
+            <h3 class="project-title">ESP32-C3 Interactive Desk &amp; Car Companion</h3>
+            <div class="badges">
+              <span class="badge-category">Embedded Systems</span>
+              <span class="badge-completed">
+                <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Completed
               </span>
-            </li>
-          </ul>
-
-          <!-- 3-Panel Visual Gallery -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Panel 1: Fabricated Prototype (Front) -->
-            <figure class="rounded-xl border theme-subtle overflow-hidden flex flex-col">
-              <div class="aspect-[4/3] w-full relative overflow-hidden flex items-center justify-center bg-slate-100">
-                <img src="antenna-front.jpg" alt="Fabricated Prototype (Front)"
-                     class="w-full h-full object-cover"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="w-full h-full flex items-center justify-center p-4 bg-slate-100">
-                  <svg viewBox="0 0 280 210" class="w-full h-full" role="img" aria-label="FR4 Microstrip Antenna Front View Diagram">
-                    <rect x="28" y="22" width="224" height="145" rx="4" fill="#d9e021" stroke="#9ea614" stroke-width="2" />
-                    <rect x="92" y="102" width="96" height="65" fill="#c2a81d" opacity="0.45" />
-                    <rect x="122" y="122" width="36" height="28" rx="1" fill="#e08b5b" stroke="#b36236" stroke-width="1" />
-                    <rect x="136" y="142" width="8" height="25" fill="#e08b5b" stroke="#b36236" stroke-width="1" />
-                    <rect x="133" y="136" width="3" height="14" fill="#d9e021" />
-                    <rect x="144" y="136" width="3" height="14" fill="#d9e021" />
-                    <circle cx="140" cy="162" r="2.8" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
-                    <rect x="133" y="167" width="14" height="7" fill="#eab308" stroke="#a16207" stroke-width="1" />
-                    <rect x="136" y="174" width="8" height="18" fill="#facc15" stroke="#a16207" stroke-width="1" />
-                    <line x1="136" y1="178" x2="144" y2="178" stroke="#a16207" stroke-width="1" />
-                    <line x1="136" y1="182" x2="144" y2="182" stroke="#a16207" stroke-width="1" />
-                    <line x1="136" y1="186" x2="144" y2="186" stroke="#a16207" stroke-width="1" />
-                    <text x="140" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#475569">FR4 SUBSTRATE (1.6mm) + SMA</text>
-                  </svg>
-                </div>
-              </div>
-              <figcaption class="px-3.5 py-2.5 text-xs font-mono theme-text-secondary theme-surface border-t text-center">
-                Fabricated Prototype (Front)
-              </figcaption>
-            </figure>
-
-            <!-- Panel 2: Fabricated Prototype (Feed & Patch) -->
-            <figure class="rounded-xl border theme-subtle overflow-hidden flex flex-col">
-              <div class="aspect-[4/3] w-full relative overflow-hidden flex items-center justify-center bg-slate-100">
-                <img src="antenna-back.jpg" alt="Fabricated Prototype (Feed & Patch)"
-                     class="w-full h-full object-cover"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="w-full h-full flex items-center justify-center p-4 bg-slate-100">
-                  <svg viewBox="0 0 280 210" class="w-full h-full" role="img" aria-label="Slotted Copper Ground and Patch Geometry Diagram">
-                    <rect x="28" y="22" width="224" height="145" rx="4" fill="#d9e021" stroke="#9ea614" stroke-width="2" />
-                    <rect x="92" y="102" width="96" height="65" fill="#e08b5b" stroke="#b36236" stroke-width="1" />
-                    <rect x="92" y="110" width="42" height="3.5" fill="#d9e021" />
-                    <rect x="146" y="110" width="42" height="3.5" fill="#d9e021" />
-                    <rect x="122" y="113" width="3" height="44" fill="#d9e021" />
-                    <rect x="155" y="113" width="3" height="44" fill="#d9e021" />
-                    <rect x="122" y="154" width="12" height="3" fill="#d9e021" />
-                    <rect x="146" y="154" width="12" height="3" fill="#d9e021" />
-                    <rect x="131" y="124" width="18" height="3" fill="#d9e021" />
-                    <rect x="131" y="124" width="2.5" height="22" fill="#d9e021" />
-                    <rect x="146.5" y="124" width="2.5" height="22" fill="#d9e021" />
-                    <circle cx="135" cy="161" r="2.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
-                    <circle cx="145" cy="161" r="2.2" fill="#cbd5e1" stroke="#64748b" stroke-width="0.8" />
-                    <rect x="133" y="167" width="14" height="7" fill="#eab308" stroke="#a16207" stroke-width="1" />
-                    <rect x="136" y="174" width="8" height="18" fill="#facc15" stroke="#a16207" stroke-width="1" />
-                    <text x="140" y="16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#475569">SLOTTED PLANE &amp; GROUND PINS</text>
-                  </svg>
-                </div>
-              </div>
-              <figcaption class="px-3.5 py-2.5 text-xs font-mono theme-text-secondary theme-surface border-t text-center">
-                Fabricated Prototype (Feed &amp; Patch)
-              </figcaption>
-            </figure>
-
-            <!-- Panel 3: Single-Layer CAD Layout (SonnetLite) -->
-            <figure class="rounded-xl border theme-subtle overflow-hidden flex flex-col">
-              <div class="aspect-[4/3] w-full relative overflow-hidden flex items-center justify-center bg-white">
-                <img src="antenna-cad.png" alt="Single-Layer CAD Layout (SonnetLite)"
-                     class="w-full h-full object-contain"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="w-full h-full flex items-center justify-center p-4 bg-white">
-                  <svg viewBox="0 0 280 210" class="w-full h-full" role="img" aria-label="SonnetLite Single-Layer CAD Layout">
-                    <defs>
-                      <pattern id="cadHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-                        <line x1="0" y1="0" x2="0" y2="6" stroke="#22c55e" stroke-width="1.4" />
-                      </pattern>
-                    </defs>
-                    <rect x="16" y="16" width="248" height="178" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
-                    <rect x="64" y="28" width="152" height="122" fill="url(#cadHatch)" stroke="#16a34a" stroke-width="1.5" />
-                    <rect x="132" y="102" width="16" height="86" fill="url(#cadHatch)" stroke="#16a34a" stroke-width="1.5" />
-                    <rect x="126" y="102" width="6" height="48" fill="#f8fafc" stroke="#16a34a" stroke-width="1" />
-                    <rect x="148" y="102" width="6" height="48" fill="#f8fafc" stroke="#16a34a" stroke-width="1" />
-                    <rect x="108" y="122" width="4" height="28" fill="#f8fafc" stroke="#16a34a" stroke-width="1" />
-                    <rect x="168" y="122" width="4" height="28" fill="#f8fafc" stroke="#16a34a" stroke-width="1" />
-                    <rect x="122" y="76" width="36" height="24" fill="#f8fafc" stroke="#16a34a" stroke-width="1.2" />
-                    <rect x="128" y="82" width="24" height="12" fill="url(#cadHatch)" stroke="#16a34a" stroke-width="1.2" />
-                    <line x1="16" y1="188" x2="264" y2="188" stroke="#64748b" stroke-width="1" />
-                    <rect x="134" y="182" width="12" height="12" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
-                    <text x="140" y="191" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="bold" fill="#0f172a">1</text>
-                  </svg>
-                </div>
-              </div>
-              <figcaption class="px-3.5 py-2.5 text-xs font-mono theme-text-secondary theme-surface border-t text-center">
-                Single-Layer CAD Layout (SonnetLite)
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </article>
-
-      <!-- ====================================================================
-           PROJECT 3: ESP32-C3 Interactive Desk & Car Companion (Dasai Mochi Build)
-           ==================================================================== -->
-      <article class="project-card theme-surface rounded-2xl border shadow-sm overflow-hidden hover:shadow-md">
-        <div class="p-6 sm:p-8">
-          <!-- Card Header -->
-          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl sm:text-2xl font-bold theme-text-primary">
-              ESP32-C3 Interactive Desk &amp; Car Companion (Dasai Mochi Build)
-            </h3>
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-              Embedded Systems
-            </span>
+            </div>
           </div>
 
-          <!-- Hardware & Protocols Metadata -->
-          <p class="text-xs font-mono theme-text-muted mb-3">
-            Hardware &amp; Protocols: ESP32-C3 SuperMini, 0.96" OLED (I2C), Capacitive Touch Sensor, Passive Buzzer, 3D-Printed Enclosure
-          </p>
-
-          <!-- Monospace Metadata Chips -->
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">ESP32-C3 SuperMini</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">0.96" OLED (I2C)</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">Capacitive Touch</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">Passive Buzzer</span>
-            <span class="px-2.5 py-1 rounded-md border theme-chip font-mono text-xs">3D-Printed Enclosure</span>
+          <div class="project-meta">
+            <strong>Hardware &amp; Protocols:</strong> ESP32-C3 SuperMini, 0.96&quot; OLED (I2C), Capacitive Touch Sensor, Passive Buzzer, 3D-Printed Enclosure
           </div>
 
-          <!-- Technical Bullet Points -->
-          <ul class="space-y-3.5 theme-text-secondary text-sm sm:text-base leading-relaxed mb-8">
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
-              <span>
-                Built a compact interactive desk and vehicle companion inspired by commercial automotive companions <em class="theme-text-muted">(left: 3D-printed prototype; right: commercial reference)</em>.
-              </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
-              <span>
-                Integrated an <strong class="theme-text-primary font-semibold">ESP32-C3 SuperMini</strong> with an <strong class="theme-text-primary font-semibold">I2C OLED display</strong>, capacitive touch input, and audio buzzer feedback to trigger animated facial expressions and sound effects.
-              </span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] mt-2.5 shrink-0"></span>
-              <span>
-                Flashed and configured open-source firmware, assembled the hardware inside a custom 3D-printed chassis, and documented the wiring and bill of materials on
-                <a href="https://github.com/SeoDan1/ESP32-Dasai-Mochi-Based-on-Huykhong-" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1 font-medium theme-accent-text hover:underline">
-                  GitHub
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>.
-              </span>
-            </li>
-          </ul>
+          <div class="project-body">
+            <div>
+              <ul class="project-bullets">
+                <li>
+                  <strong>Hardware Integration &amp; Pin Mapping:</strong> Interfaced an <strong>ESP32-C3 SuperMini</strong> microcontroller with a 0.96&quot; I2C OLED display, capacitive touch input, and passive audio buzzer to drive reactive facial animations and sound feedback.
+                </li>
+                <li>
+                  <strong>Firmware Deployment &amp; Enclosure Assembly:</strong> Configured and flashed open-source companion firmware, integrated the electronics into a custom 3D-printed chassis, and published wiring diagrams and BOM documentation.
+                </li>
+              </ul>
+              <a class="project-link" href="https://github.com/SeoDan1/ESP32-Dasai-Mochi-Based-on-Huykhong-" target="_blank" rel="noopener noreferrer">
+                View Wiring &amp; Build Files on GitHub &rarr;
+              </a>
+            </div>
 
-          <!-- 2-Panel Visual Gallery -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Panel 1: Custom 3D-Printed Prototype -->
-            <figure class="rounded-xl border theme-subtle overflow-hidden flex flex-col">
-              <div class="aspect-[4/3] w-full relative overflow-hidden flex items-center justify-center bg-slate-100">
-                <img src="esp32-prototype.jpg" alt="Custom 3D-Printed Prototype"
-                     class="w-full h-full object-cover"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="w-full h-full flex items-center justify-center p-4 bg-slate-100">
-                  <svg viewBox="0 0 320 220" class="w-full h-full" role="img" aria-label="Custom 3D-Printed ESP32 Companion Prototype Illustration">
-                    <path d="M40 120 Q75 115 98 124" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
-                    <ellipse cx="160" cy="184" rx="84" ry="12" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" />
-                    <path d="M104 176 L104 94 C104 64 216 64 216 94 L216 176 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-                    <path d="M112 76 Q102 52 118 58 Q122 68 125 72" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-                    <path d="M208 76 Q218 52 202 58 Q198 68 195 72" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-                    <rect x="122" y="86" width="76" height="52" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
-                    <rect x="130" y="94" width="60" height="36" rx="6" fill="#090d16" />
-                    <rect x="141" y="104" width="10" height="14" rx="4" fill="#38bdf8" />
-                    <rect x="169" y="104" width="10" height="14" rx="4" fill="#38bdf8" />
-                    <path d="M155 118 Q160 123 165 118" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
-                    <polygon points="108,184 115,152 122,184" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
-                    <polygon points="196,184 202,160 208,184" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
-                    <text x="160" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">ESP32-C3 + 0.96" I2C OLED BUILD</text>
-                  </svg>
-                </div>
-              </div>
-              <figcaption class="px-3.5 py-2.5 text-xs font-mono theme-text-primary font-medium theme-surface border-t text-center">
-                Custom 3D-Printed Prototype
-              </figcaption>
-            </figure>
-
-            <!-- Panel 2: Commercial Reference Product -->
-            <figure class="rounded-xl border theme-subtle overflow-hidden flex flex-col">
-              <div class="aspect-[4/3] w-full relative overflow-hidden flex items-center justify-center bg-slate-100">
-                <img src="esp32-reference.jpg" alt="Commercial Reference Product"
-                     class="w-full h-full object-cover"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="w-full h-full flex items-center justify-center p-4 bg-slate-100">
-                  <svg viewBox="0 0 320 220" class="w-full h-full" role="img" aria-label="Commercial Reference Automotive Companion Illustration">
-                    <path d="M100 156 L100 106 C100 66 212 66 216 112 L216 156 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
-                    <path d="M90 104 Q130 92 172 104 L166 110 Q130 100 90 108 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
-                    <path d="M196 82 L226 74 L228 82 L202 90 Z" fill="#1e293b" />
-                    <line x1="216" y1="82" x2="216" y2="98" stroke="#1e293b" stroke-width="3" />
-                    <rect x="88" y="154" width="134" height="6" rx="2" fill="#1e293b" />
-                    <rect x="108" y="108" width="58" height="42" rx="10" fill="#111827" />
-                    <rect x="120" y="119" width="8" height="14" rx="4" fill="#ffffff" />
-                    <rect x="146" y="119" width="8" height="14" rx="4" fill="#ffffff" />
-                    <path d="M133 132 Q137 137 141 132" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-                    <circle cx="192" cy="130" r="13" fill="#ef4444" />
-                    <text x="192" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="6" font-weight="bold" fill="#ffffff">REF</text>
-                    <text x="160" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569">TARGET DESIGN INSPIRATION</text>
-                  </svg>
-                </div>
-              </div>
-              <figcaption class="px-3.5 py-2.5 text-xs font-mono theme-text-secondary theme-surface border-t text-center">
-                Commercial Reference Product
-              </figcaption>
-            </figure>
+            <div class="project-media">
+              <img src="esp32-prototype.jpg" alt="ESP32-C3 Interactive Companion Prototype" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <svg viewBox="0 0 320 200" style="display:none; width:100%; height:auto;" aria-label="ESP32-C3 Companion Hardware Block Diagram">
+                <rect x="65" y="24" width="190" height="145" rx="22" fill="#0284c7" fill-opacity="0.14" stroke="#0284c7" stroke-width="2" />
+                <rect x="88" y="46" width="144" height="86" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                <circle cx="132" cy="84" r="10" fill="#38bdf8" />
+                <circle cx="188" cy="84" r="10" fill="#38bdf8" />
+                <path d="M 148 104 Q 160 114 172 104" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                <text x="160" y="152" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">ESP32-C3 • I2C OLED • Touch • Buzzer</text>
+              </svg>
+              <div class="media-caption">3D-Printed Prototype with I2C OLED &amp; Capacitive Touch</div>
+            </div>
           </div>
-        </div>
-      </article>
-    </section>
+        </article>
 
-    <!-- Technical Skills & Tools Grid (3 Clean Columns) -->
-    <section id="skills" class="space-y-6">
-      <div class="border-b theme-border pb-4">
-        <span class="text-xs font-mono font-semibold uppercase tracking-wider theme-accent-text">Capabilities &amp; Instrumentation</span>
-        <h2 class="text-2xl sm:text-3xl font-bold theme-text-primary mt-1">Technical Skills &amp; Tools</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Column 1: RF & EM Simulation -->
-        <div class="theme-surface rounded-2xl border p-6 shadow-sm">
-          <div class="w-10 h-10 rounded-xl border theme-accent-pill flex items-center justify-center mb-4">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold theme-text-primary mb-3">RF &amp; EM Simulation</h3>
-          <ul class="space-y-2.5 text-sm theme-text-secondary font-mono">
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              SonnetLite (Planar EM)
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              DipTrace PCB Layout
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              Microstrip Antenna Design
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              VNA S-Parameter Testing
-            </li>
-          </ul>
-        </div>
-
-        <!-- Column 2: Embedded Systems & Hardware -->
-        <div class="theme-surface rounded-2xl border p-6 shadow-sm">
-          <div class="w-10 h-10 rounded-xl border theme-accent-pill flex items-center justify-center mb-4">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold theme-text-primary mb-3">Embedded Systems &amp; Hardware</h3>
-          <ul class="space-y-2.5 text-sm theme-text-secondary font-mono">
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              ESP32-C3 Microcontroller
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              I2C / SPI / UART Buses
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              Soldering &amp; SMA Assembly
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              3D-Printed Enclosures
-            </li>
-          </ul>
-        </div>
-
-        <!-- Column 3: Software & Diagnostics -->
-        <div class="theme-surface rounded-2xl border p-6 shadow-sm">
-          <div class="w-10 h-10 rounded-xl border theme-accent-pill flex items-center justify-center mb-4">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-bold theme-text-primary mb-3">Software &amp; Diagnostics</h3>
-          <ul class="space-y-2.5 text-sm theme-text-secondary font-mono">
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              Android IHU &amp; APK Debugging
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              USB / BT Protocol Validation
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              Verilog HDL / LTspice
-            </li>
-            <li class="flex items-center gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb]"></span>
-              MATLAB &amp; Git Workflows
-            </li>
-          </ul>
-        </div>
       </div>
     </section>
 
+    <!-- Technical Skills -->
+    <section id="skills" class="skills-section">
+      <div class="section-header">
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Embedded &amp; Automotive Systems</h3>
+          <p>ESP32 / Microcontroller Interfacing (I2C, UART, GPIO), Android Infotainment (ADB, Logcat, AIDL, USB OTG), Hardware–Software Debugging.</p>
+        </div>
+        <div class="skill-card">
+          <h3>RF &amp; Hardware Design</h3>
+          <p>SonnetLite EM Simulation, DipTrace PCB Layout, Planar Microstrip Antennas, Impedance Matching, Soldering &amp; Prototype Assembly.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Programming &amp; Tools</h3>
+          <p>C/C++, Python, Java / Android SDK, Git &amp; GitHub, Linux Shell Diagnostics, Technical Documentation.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Clean Footer -->
-  <footer id="contact" class="theme-surface border-t mt-8">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-xs font-mono theme-text-muted text-center sm:text-left">
-        &copy; 2026 Then Mun Pin
-      </p>
-
-      <div class="flex items-center gap-2.5 no-print">
-        <!-- LinkedIn Icon Button -->
-        <a href="https://www.linkedin.com/in/munpinthen" target="_blank" rel="noopener noreferrer"
-           aria-label="LinkedIn Profile" title="LinkedIn Profile"
-           class="w-[38px] h-[38px] inline-flex items-center justify-center rounded-xl border theme-btn-secondary transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <span>&copy; 2026 Then Mun Pin</span>
+      <div class="nav-actions">
+        <a href="https://www.linkedin.com/in/munpinthen/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn Profile" title="LinkedIn">
+          <svg viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
           </svg>
         </a>
-
-        <!-- Mail Icon Button -->
-        <a href="mailto:thenmunpin2005@gmail.com"
-           aria-label="Email Then Mun Pin" title="Email Then Mun Pin"
-           class="w-[38px] h-[38px] inline-flex items-center justify-center rounded-xl border theme-btn-secondary transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/40">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        <a href="mailto:thenmunpin2005@gmail.com" class="icon-btn" aria-label="Send Email" title="Email">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
           </svg>
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- Subtle Toast Notification Banner -->
-  <div id="toast" role="status" aria-live="polite"
-       class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-mono shadow-lg border border-slate-700 no-print">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-message">Action completed.</span>
-  </div>
-
   <script>
-    // Persistent Light / Dark Mode Toggle
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', nextTheme);
-      try {
-        localStorage.setItem('theme', nextTheme);
-      } catch (e) {
-        // Ignore storage restrictions
-      }
-      showToast(nextTheme === 'dark' ? 'Switched to Dark Mode' : 'Switched to Light Mode');
-    });
+    (function () {
+      const toggleBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
 
-    // Toast notification helper
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = message;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3200);
-    }
+      function syncIcons(theme) {
+        if (theme === 'dark') {
+          iconSun.style.display = 'block';
+          iconMoon.style.display = 'none';
+        } else {
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+        }
+      }
+
+      syncIcons(document.documentElement.getAttribute('data-theme'));
+
+      toggleBtn.addEventListener('click', function () {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        syncIcons(next);
+      });
+    })();
   </script>
 </body>
 </html>
