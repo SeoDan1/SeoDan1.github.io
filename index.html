@@ -200,7 +200,7 @@
     }
 
     .hero p {
-      max-width: 720px;
+      max-width: 740px;
       color: var(--text-muted);
       font-size: 1.05rem;
     }
@@ -309,6 +309,12 @@
       align-items: center;
     }
 
+    .project-body-stacked {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
     .project-bullets {
       padding-left: 1.2rem;
       display: flex;
@@ -319,6 +325,17 @@
 
     .project-bullets li strong {
       color: var(--text);
+    }
+
+    .project-bullets code,
+    .project-meta code,
+    .skill-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background: var(--surface-subtle);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
     }
 
     .project-link {
@@ -351,20 +368,13 @@
       color: var(--text-muted);
     }
 
-    /* Multi-image project galleries */
-    .project-body-stacked {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .media-grid-3 {
+    .gallery-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
-    .media-grid-2 {
+    .gallery-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
@@ -423,8 +433,8 @@
       .project-body {
         grid-template-columns: 1fr;
       }
-      .media-grid-3,
-      .media-grid-2 {
+      .gallery-grid-3,
+      .gallery-grid-2 {
         grid-template-columns: 1fr;
       }
       .nav-links {
@@ -496,10 +506,10 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <span class="hero-eyebrow">Electronics Engineering Undergraduate</span>
+      <span class="hero-eyebrow">Year 3 Electronics Engineering Undergraduate</span>
       <h1>Hardware, RF &amp; Embedded Systems Portfolio</h1>
       <p>
-        Focused on embedded firmware, automotive infotainment reverse-engineering, and planar RF antenna design. Experienced in diagnosing hardware–software interfaces from microcontroller peripherals to legacy Android head-unit middleware.
+        Focused on embedded firmware, automotive infotainment engineering, and planar RF antenna design. Experienced in diagnosing and bridging hardware–software interfaces—from userspace USB kernel-level recovery and Binder IPC middleware to microcontroller peripherals and EM simulation.
       </p>
     </section>
 
@@ -511,10 +521,10 @@
 
       <div class="project-list">
 
-        <!-- Project 1: Proton X50 CarPlay (Completed) -->
+        <!-- Project 1: Proton X50 CarPlay (Completed - Wired + Wireless USB BT Dongle) -->
         <article class="project-card">
           <div class="project-top">
-            <h3 class="project-title">Proton X50 (ATLAS OS) CarPlay Integration &amp; Reverse-Engineering</h3>
+            <h3 class="project-title">Proton X50 (ATLAS OS) Wired &amp; Wireless CarPlay Integration</h3>
             <div class="badges">
               <span class="badge-category">Automotive / Embedded</span>
               <span class="badge-completed">
@@ -525,67 +535,78 @@
           </div>
 
           <div class="project-meta">
-            <strong>Platform &amp; Tools:</strong> ECARX E01 / ACO Tech ATLAS OS (MediaTek MT6735, Android 5.1 API 22), Custom DiPlay APK, ADB / Logcat, AIDL &amp; UART RPC Middleware
+            <strong>Platform &amp; Tools:</strong> ECARX E01 / ATLAS OS (MediaTek MT6735, Android 5.1 API 22), Kotlin Userspace HCI/RFCOMM, C JNI (<code>usbfs</code> <code>ioctl</code>), Binder IPC, UGREEN CM591 / CSR8510
           </div>
 
           <div class="project-body">
             <div>
               <ul class="project-bullets">
                 <li>
-                  <strong>Wired CarPlay &amp; Steering-Wheel Media Keys Integrated:</strong> Deployed and tuned a custom CarPlay receiver (DiPlay) over front console USB OTG (iAP2/NCM) with a 500&nbsp;ms audio buffer, successfully bridging vehicle MCU UART controls (<code>RPCUART</code> / <code>RpcService</code>) so native steering-wheel track and playback keys work seamlessly.
+                  <strong>Rootless Wireless CarPlay via Userspace USB Bluetooth Stack:</strong> Bypassed stock <code>/system/bin/gocsdk</code> limitations (missing 128-bit iAP2 UUID support) without root or kernel <code>btusb.ko</code> drivers by integrating a pure-Kotlin userspace HCI/RFCOMM stack (<code>com.shilapi.xcertplay.usbbt</code>) over Android's <code>UsbManager</code> API with plug-and-play USB dongle support (UGREEN CM591 / CSR8510), 5&nbsp;GHz car hotspot &amp; IPv6 link-local Wi-Fi transport, and boot auto-reconnect.
                 </li>
                 <li>
-                  <strong>Wireless CarPlay Architectural Diagnosis:</strong> Built a standalone Java AIDL probe (<code>SppProbe</code>) against <code>com.nforetek.bt</code> (<code>NfServiceSpp</code>) and inspected native binary symbols in <code>/system/bin/gocsdk</code>, proving that pure-APK Wireless CarPlay is blocked on unrooted stock firmware because the root daemon lacks an <code>AT#SR</code> handler for 128-bit iAP2 UUID discovery.
+                  <strong>Cold-Boot USB Port Recovery (Native C JNI):</strong> Resolved cold-ignition USB dongle endpoint stalls on Android 5.1 MT6735 hardware by implementing a rootless C JNI helper (<code>usb_bt_reset_jni.c</code>) executing <code>USBDEVFS_RESET</code>, <code>USBDEVFS_CLEAR_HALT</code>, and <code>USBDEVFS_DISCONNECT</code> <code>ioctl</code> calls directly on the permitted <code>UsbDeviceConnection</code> file descriptor with live on-screen boot telemetry.
                 </li>
                 <li>
-                  <strong>System Documentation &amp; Trade-Off Analysis:</strong> Mapped the head unit's privilege boundary, Bluetooth UART bridge, and audio routing behavior, publishing full reverse-engineering findings and setup guidelines on GitHub.
+                  <strong>Steering-Wheel Media Bridge &amp; SoC Tuning:</strong> Bound to <code>com.malaysia.ConnectService.ServiceProxy</code> (<code>InputService</code>) via <code>IInputService.InputRegistCallback</code> to map Proton X50 steering-wheel track keys (<code>200087</code> Next / <code>200088</code> Previous) with external media focus gating (<code>CurrentType = 6</code>), hardware-accelerated H.264 decoding, <code>TouchDispatchQueue</code> event merging, and 500&nbsp;ms audio buffering for 1920&times;720 cockpits.
                 </li>
               </ul>
-              <a class="project-link" href="https://github.com/SeoDan1/Proton-X50-Carplay-DiPlay" target="_blank" rel="noopener noreferrer">
-                View Technical Findings &amp; Repository on GitHub &rarr;
+              <a class="project-link" href="https://github.com/SeoDan1/DiPlay-Proton-E01" target="_blank" rel="noopener noreferrer">
+                View Source Code &amp; Release Architecture on GitHub &rarr;
               </a>
             </div>
 
             <div class="project-media">
-              <img src="ihu-carplay.jpg" alt="Proton X50 CarPlay Architecture" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <svg viewBox="0 0 360 220" style="display:none; width:100%; height:auto;" aria-label="Proton X50 CarPlay System Architecture">
-                <rect x="8" y="8" width="344" height="204" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.2" />
+              <img src="ihu-carplay.jpg" alt="Proton X50 Wired & Wireless CarPlay System Architecture" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <svg viewBox="0 0 360 236" style="display:none; width:100%; height:auto;" aria-label="Proton X50 Wired & Wireless CarPlay System Architecture">
+                <rect x="6" y="6" width="348" height="224" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.2" />
+                
                 <!-- iPhone -->
-                <rect x="22" y="34" width="92" height="54" rx="8" fill="#0284c7" fill-opacity="0.15" stroke="#0284c7" stroke-width="1.5" />
-                <text x="68" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">iPhone</text>
-                <text x="68" y="72" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">iAP2 / NCM USB</text>
+                <rect x="18" y="24" width="94" height="58" rx="8" fill="#0284c7" fill-opacity="0.15" stroke="#0284c7" stroke-width="1.5" />
+                <text x="65" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">iPhone</text>
+                <text x="65" y="62" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Wired USB OTG or</text>
+                <text x="65" y="73" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">5 GHz Wi-Fi + BT</text>
 
-                <!-- Arrow USB -->
-                <line x1="114" y1="61" x2="146" y2="61" stroke="#16a34a" stroke-width="2" />
-                <polygon points="146,57 154,61 146,65" fill="#16a34a" />
-                <text x="134" y="52" text-anchor="middle" font-size="8.5" font-weight="600" fill="#16a34a">OTG</text>
+                <!-- Arrow to DiPlay -->
+                <line x1="112" y1="53" x2="152" y2="53" stroke="#16a34a" stroke-width="2" />
+                <polygon points="152,49 160,53 152,57" fill="#16a34a" />
+                <text x="136" y="44" text-anchor="middle" font-size="8" font-weight="600" fill="#16a34a">iAP2 / H.264</text>
 
-                <!-- DiPlay APK -->
-                <rect x="156" y="26" width="182" height="70" rx="8" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a" stroke-width="1.5" />
-                <text x="247" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">Custom DiPlay APK</text>
-                <text x="247" y="64" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">Wired CarPlay + 500ms Audio</text>
-                <text x="247" y="79" text-anchor="middle" font-size="9" font-weight="600" fill="#16a34a">Media Keys Integrated ✓</text>
+                <!-- Custom DiPlay APK -->
+                <rect x="162" y="18" width="180" height="72" rx="8" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a" stroke-width="1.5" />
+                <text x="252" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">DiPlay-Proton-E01 APK</text>
+                <text x="252" y="54" text-anchor="middle" font-size="8.8" fill="currentColor" opacity="0.82">1920&times;720 Cockpit • 500ms Audio</text>
+                <text x="252" y="68" text-anchor="middle" font-size="8.8" fill="currentColor" opacity="0.82">Auto-Connect + TouchDispatchQueue</text>
+                <text x="252" y="82" text-anchor="middle" font-size="8.8" font-weight="600" fill="#16a34a">Wired &amp; Wireless Verified ✓</text>
 
-                <!-- MCU Steering Wheel -->
-                <rect x="22" y="132" width="128" height="56" rx="8" fill="#0284c7" fill-opacity="0.15" stroke="#0284c7" stroke-width="1.5" />
-                <text x="86" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">Steering Wheel MCU</text>
-                <text x="86" y="171" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">RPCUART / RpcService</text>
+                <!-- USB BT Dongle + JNI -->
+                <rect x="18" y="122" width="152" height="86" rx="8" fill="#0284c7" fill-opacity="0.14" stroke="#0284c7" stroke-width="1.5" />
+                <text x="94" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">USB BT Dongle (CM591)</text>
+                <text x="94" y="157" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Userspace HCI/RFCOMM Stack</text>
+                <text x="94" y="171" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">C JNI usbfs Cold-Boot Reset</text>
+                <text x="94" y="196" text-anchor="middle" font-size="8.2" font-weight="600" fill="#0284c7">Bypasses /system/bin/gocsdk</text>
 
-                <!-- Arrow MCU to APK -->
-                <path d="M 150 160 L 195 160 L 195 100" fill="none" stroke="#16a34a" stroke-width="1.8" />
-                <polygon points="191,102 195,94 199,102" fill="#16a34a" />
+                <!-- Arrow Dongle to APK -->
+                <path d="M 170 156 L 200 156 L 200 94" fill="none" stroke="#0284c7" stroke-width="1.8" />
+                <polygon points="196,96 200,88 204,96" fill="#0284c7" />
 
-                <!-- Blocked gocsdk -->
-                <rect x="214" y="132" width="124" height="56" rx="8" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="1.4" stroke-dasharray="4 3" />
-                <text x="276" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">/system/bin/gocsdk</text>
-                <text x="276" y="171" text-anchor="middle" font-size="8.8" fill="#ef4444">No 128-bit UUID (No Wireless)</text>
+                <!-- Steering Wheel ConnectService -->
+                <rect x="212" y="122" width="130" height="86" rx="8" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="1.4" />
+                <text x="277" y="143" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Steering Wheel Keys</text>
+                <text x="277" y="158" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">Keys 200087 / 200088</text>
+                <text x="277" y="172" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">ConnectService Binder IPC</text>
+                <text x="277" y="196" text-anchor="middle" font-size="8.2" font-weight="600" fill="#16a34a">Focus Gated (Type 6) ✓</text>
+
+                <!-- Arrow SWC to APK -->
+                <line x1="277" y1="122" x2="277" y2="94" stroke="#16a34a" stroke-width="1.8" />
+                <polygon points="273,96 277,88 281,96" fill="#16a34a" />
               </svg>
-              <div class="media-caption">Proton X50 (MT6735 / ATLAS OS) USB OTG &amp; UART RPC Signal Path</div>
+              <div class="media-caption">Proton X50 (MT6735 / ATLAS OS) Userspace USB Bluetooth, JNI Reset &amp; Binder IPC Path</div>
             </div>
           </div>
         </article>
 
-        <!-- Project 2: Tri-Band Microstrip Planar Antenna -->
+        <!-- Project 2: Tri-Band Microstrip Planar Antenna (3-Picture Gallery) -->
         <article class="project-card">
           <div class="project-top">
             <h3 class="project-title">Tri-Band Microstrip Planar Antenna</h3>
@@ -612,62 +633,49 @@
               </li>
             </ul>
 
-            <div class="media-grid-3">
+            <div class="gallery-grid-3">
               <!-- Image 1: Front View -->
               <div class="project-media">
-                <img src="antenna-front.jpg" alt="Fabricated Antenna — Front View" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg viewBox="0 0 280 190" style="display:none; width:100%; height:auto;" aria-label="Fabricated Antenna Front View Diagram">
-                  <rect x="30" y="14" width="220" height="140" rx="6" fill="#15803d" fill-opacity="0.18" stroke="#15803d" stroke-width="1.5" />
-                  <rect x="72" y="30" width="136" height="78" rx="4" fill="#d97706" fill-opacity="0.8" stroke="#b45309" stroke-width="1.5" />
-                  <rect x="92" y="46" width="96" height="12" fill="var(--surface-subtle)" />
-                  <rect x="108" y="74" width="64" height="11" fill="var(--surface-subtle)" />
-                  <rect x="133" y="108" width="14" height="46" fill="#d97706" />
-                  <rect x="125" y="154" width="30" height="16" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.2" />
-                  <text x="140" y="183" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">Front Slotted Patch + 50 Ω SMA</text>
+                <img src="antenna-front.jpg" alt="Fabricated Tri-Band Microstrip Planar Antenna Front View" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <svg viewBox="0 0 240 165" style="display:none; width:100%; height:auto;" aria-label="Fabricated Antenna Front Slotted Patch">
+                  <rect x="24" y="12" width="192" height="122" rx="6" fill="#15803d" fill-opacity="0.18" stroke="#15803d" stroke-width="1.5" />
+                  <rect x="58" y="26" width="124" height="68" rx="4" fill="#d97706" fill-opacity="0.8" stroke="#b45309" stroke-width="1.4" />
+                  <rect x="74" y="39" width="92" height="11" fill="var(--surface-subtle)" />
+                  <rect x="88" y="64" width="64" height="10" fill="var(--surface-subtle)" />
+                  <rect x="113" y="94" width="14" height="40" fill="#d97706" />
+                  <rect x="106" y="134" width="28" height="14" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.2" />
                 </svg>
-                <div class="media-caption">Fabricated Antenna — Front View</div>
+                <div class="media-caption">Fabricated Front Radiating Patch</div>
               </div>
 
-              <!-- Image 2: Back View (Feed & Slotted Plane) -->
+              <!-- Image 2: Back View -->
               <div class="project-media">
-                <img src="antenna-back.jpg" alt="Fabricated Antenna — Feed & Slotted Plane" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg viewBox="0 0 280 190" style="display:none; width:100%; height:auto;" aria-label="Fabricated Antenna Feed and Slotted Plane Diagram">
-                  <rect x="30" y="14" width="220" height="140" rx="6" fill="#15803d" fill-opacity="0.18" stroke="#15803d" stroke-width="1.5" />
-                  <rect x="30" y="88" width="220" height="66" rx="4" fill="#d97706" fill-opacity="0.72" stroke="#b45309" stroke-width="1.5" />
-                  <rect x="115" y="88" width="50" height="24" fill="var(--surface-subtle)" />
-                  <circle cx="140" cy="142" r="5" fill="#eab308" stroke="#a16207" stroke-width="1.2" />
-                  <rect x="125" y="154" width="30" height="16" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.2" />
-                  <text x="140" y="183" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">Defected Ground Plane &amp; SMA Feed</text>
+                <img src="antenna-back.jpg" alt="Fabricated Tri-Band Microstrip Planar Antenna Back Ground Plane" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <svg viewBox="0 0 240 165" style="display:none; width:100%; height:auto;" aria-label="Fabricated Antenna Rear Ground Plane and SMA Feed">
+                  <rect x="24" y="12" width="192" height="122" rx="6" fill="#15803d" fill-opacity="0.18" stroke="#15803d" stroke-width="1.5" />
+                  <rect x="34" y="66" width="172" height="60" rx="3" fill="#d97706" fill-opacity="0.72" stroke="#b45309" stroke-width="1.4" />
+                  <rect x="92" y="78" width="56" height="16" rx="2" fill="var(--surface-subtle)" />
+                  <circle cx="120" cy="128" r="7" fill="#eab308" stroke="#a16207" stroke-width="1.4" />
+                  <rect x="106" y="134" width="28" height="14" rx="2" fill="#eab308" stroke="#a16207" stroke-width="1.2" />
                 </svg>
-                <div class="media-caption">Fabricated Antenna — Feed &amp; Slotted Plane</div>
+                <div class="media-caption">Rear Defected Ground &amp; 50&nbsp;&Omega; SMA Feed</div>
               </div>
 
-              <!-- Image 3: SonnetLite Single-Layer CAD Layout -->
+              <!-- Image 3: Single-Layer CAD -->
               <div class="project-media">
-                <img src="antenna-cad.png" alt="SonnetLite Single-Layer CAD Layout" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg viewBox="0 0 280 190" style="display:none; width:100%; height:auto;" aria-label="SonnetLite Single-Layer CAD Layout Diagram">
-                  <rect x="26" y="14" width="228" height="148" rx="6" fill="#0284c7" fill-opacity="0.08" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4 3" />
-                  <!-- Grid lines -->
-                  <line x1="26" y1="51" x2="254" y2="51" stroke="currentColor" stroke-opacity="0.12" />
-                  <line x1="26" y1="88" x2="254" y2="88" stroke="currentColor" stroke-opacity="0.12" />
-                  <line x1="26" y1="125" x2="254" y2="125" stroke="currentColor" stroke-opacity="0.12" />
-                  <line x1="83" y1="14" x2="83" y2="162" stroke="currentColor" stroke-opacity="0.12" />
-                  <line x1="140" y1="14" x2="140" y2="162" stroke="currentColor" stroke-opacity="0.12" />
-                  <line x1="197" y1="14" x2="197" y2="162" stroke="currentColor" stroke-opacity="0.12" />
-                  <!-- Single-layer CPW / monopole geometry -->
-                  <rect x="64" y="114" width="66" height="36" fill="#dc2626" fill-opacity="0.65" />
-                  <rect x="150" y="114" width="66" height="36" fill="#dc2626" fill-opacity="0.65" />
-                  <rect x="135" y="70" width="10" height="80" fill="#dc2626" fill-opacity="0.85" />
-                  <path d="M 88 34 H 192 V 50 H 104 V 66 H 176 V 80 H 135" fill="none" stroke="#dc2626" stroke-width="8" />
-                  <text x="140" y="183" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">SonnetLite EM Mesh (2.46 / 3.56 / 5.7 GHz)</text>
+                <img src="antenna-cad.png" alt="SonnetLite Single-Layer Tri-Band Antenna CAD Mesh" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <svg viewBox="0 0 240 165" style="display:none; width:100%; height:auto;" aria-label="SonnetLite Single-Layer CAD Geometry">
+                  <rect x="24" y="12" width="192" height="136" rx="6" fill="#0284c7" fill-opacity="0.1" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4 3" />
+                  <path d="M 62 32 H 178 V 52 H 84 V 68 H 164 V 88 H 84 V 104 H 178 V 122 H 126 V 146 H 114 V 122 H 62 Z" fill="#0284c7" fill-opacity="0.65" stroke="#0369a1" stroke-width="1.2" />
+                  <text x="120" y="159" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.8">SonnetLite EM Mesh</text>
                 </svg>
-                <div class="media-caption">SonnetLite Single-Layer CAD Layout</div>
+                <div class="media-caption">Single-Layer CAD Geometry (SonnetLite)</div>
               </div>
             </div>
           </div>
         </article>
 
-        <!-- Project 3: ESP32-C3 Companion -->
+        <!-- Project 3: ESP32-C3 Companion (2-Picture Comparison Gallery) -->
         <article class="project-card">
           <div class="project-top">
             <h3 class="project-title">ESP32-C3 Interactive Desk &amp; Car Companion</h3>
@@ -688,10 +696,7 @@
             <div>
               <ul class="project-bullets">
                 <li>
-                  <strong>Side-by-Side Hardware Build &amp; Comparison:</strong> Built a compact interactive desk and automotive companion inspired by commercial dashboard robots (<em>left: 3D-printed prototype; right: commercial reference product</em>).
-                </li>
-                <li>
-                  <strong>Hardware Integration &amp; Pin Mapping:</strong> Interfaced an <strong>ESP32-C3 SuperMini</strong> microcontroller with a 0.96&quot; I2C OLED display, capacitive touch input, and passive audio buzzer to drive reactive facial animations and sound feedback.
+                  <strong>Hardware Integration &amp; Pin Mapping:</strong> Interfaced an <strong>ESP32-C3 SuperMini</strong> microcontroller with a 0.96&quot; I2C OLED display, capacitive touch input, and passive audio buzzer to drive reactive facial animations and sound feedback inspired by commercial automotive companions.
                 </li>
                 <li>
                   <strong>Firmware Deployment &amp; Enclosure Assembly:</strong> Configured and flashed open-source companion firmware, integrated the electronics into a custom 3D-printed chassis, and published wiring diagrams and BOM documentation.
@@ -702,35 +707,33 @@
               </a>
             </div>
 
-            <div class="media-grid-2">
-              <!-- Left Image: 3D-Printed Prototype -->
+            <div class="gallery-grid-2">
+              <!-- Left: 3D-Printed Prototype -->
               <div class="project-media">
-                <img src="esp32-prototype.jpg" alt="3D-Printed Prototype" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg viewBox="0 0 320 195" style="display:none; width:100%; height:auto;" aria-label="ESP32-C3 3D-Printed Prototype Diagram">
-                  <rect x="65" y="20" width="190" height="140" rx="22" fill="#0284c7" fill-opacity="0.14" stroke="#0284c7" stroke-width="2" />
-                  <rect x="88" y="42" width="144" height="84" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
-                  <circle cx="132" cy="80" r="10" fill="#38bdf8" />
-                  <circle cx="188" cy="80" r="10" fill="#38bdf8" />
-                  <path d="M 148 100 Q 160 110 172 100" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
-                  <text x="160" y="148" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor">Custom 3D-Printed Chassis + ESP32-C3</text>
-                  <text x="160" y="180" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">I2C OLED • Capacitive Touch • Buzzer</text>
+                <img src="esp32-prototype.jpg" alt="3D-Printed ESP32-C3 Interactive Companion Prototype" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <svg viewBox="0 0 300 185" style="display:none; width:100%; height:auto;" aria-label="3D-Printed ESP32-C3 Companion Prototype">
+                  <rect x="55" y="18" width="190" height="135" rx="22" fill="#0284c7" fill-opacity="0.14" stroke="#0284c7" stroke-width="2" />
+                  <rect x="78" y="38" width="144" height="82" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                  <circle cx="122" cy="74" r="9" fill="#38bdf8" />
+                  <circle cx="178" cy="74" r="9" fill="#38bdf8" />
+                  <path d="M 138 94 Q 150 104 162 94" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                  <text x="150" y="142" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor">ESP32-C3 • I2C OLED • Touch</text>
                 </svg>
-                <div class="media-caption">3D-Printed Prototype</div>
+                <div class="media-caption"><strong>3D-Printed Prototype</strong> (Custom ESP32-C3 Build)</div>
               </div>
 
-              <!-- Right Image: Commercial Reference Product -->
+              <!-- Right: Commercial Reference Product -->
               <div class="project-media">
-                <img src="esp32-reference.jpg" alt="Commercial Reference Product" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <svg viewBox="0 0 320 195" style="display:none; width:100%; height:auto;" aria-label="Commercial Reference Product Diagram">
-                  <rect x="75" y="22" width="170" height="136" rx="28" fill="#64748b" fill-opacity="0.15" stroke="#64748b" stroke-width="2" />
-                  <rect x="96" y="44" width="128" height="78" rx="12" fill="#090d16" stroke="#94a3b8" stroke-width="1.5" />
-                  <path d="M 124 78 Q 134 68 144 78" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" />
-                  <path d="M 176 78 Q 186 68 196 78" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linecap="round" />
-                  <circle cx="160" cy="98" r="5" fill="#f8fafc" />
-                  <text x="160" y="146" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor">Commercial Reference Unit</text>
-                  <text x="160" y="180" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">Form-Factor &amp; Animation Benchmark</text>
+                <img src="esp32-reference.jpg" alt="Commercial Reference Product Design Inspiration" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <svg viewBox="0 0 300 185" style="display:none; width:100%; height:auto;" aria-label="Commercial Reference Product">
+                  <rect x="55" y="18" width="190" height="135" rx="26" fill="var(--surface)" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" />
+                  <rect x="78" y="38" width="144" height="82" rx="12" fill="#1e293b" />
+                  <path d="M 110 74 Q 122 62 134 74" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+                  <path d="M 166 74 Q 178 62 190 74" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" />
+                  <circle cx="150" cy="95" r="5" fill="#f8fafc" />
+                  <text x="150" y="142" text-anchor="middle" font-size="9.5" font-weight="600" fill="currentColor">Commercial Form-Factor Reference</text>
                 </svg>
-                <div class="media-caption">Commercial Reference Product</div>
+                <div class="media-caption"><strong>Commercial Reference Product</strong> (Design Inspiration)</div>
               </div>
             </div>
           </div>
@@ -747,7 +750,7 @@
       <div class="skills-grid">
         <div class="skill-card">
           <h3>Embedded &amp; Automotive Systems</h3>
-          <p>ESP32 / Microcontroller Interfacing (I2C, UART, GPIO), Android Infotainment (ADB, Logcat, AIDL, USB OTG), Hardware–Software Debugging.</p>
+          <p>ESP32 / Microcontroller Interfacing (I2C, UART, GPIO), Android Infotainment (Userspace USB HCI/RFCOMM, Binder IPC, ADB/Logcat), Hardware–Software Debugging.</p>
         </div>
         <div class="skill-card">
           <h3>RF &amp; Hardware Design</h3>
@@ -755,7 +758,7 @@
         </div>
         <div class="skill-card">
           <h3>Programming &amp; Tools</h3>
-          <p>C/C++, Python, Java / Android SDK, Git &amp; GitHub, Linux Shell Diagnostics, Technical Documentation.</p>
+          <p>C/C++ (JNI / <code>usbfs</code>), Kotlin, Python, Java / Android SDK, Git &amp; GitHub, Linux Shell Diagnostics, Technical Documentation.</p>
         </div>
       </div>
     </section>
